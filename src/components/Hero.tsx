@@ -3,6 +3,7 @@
 import { Canvas } from "@react-three/fiber"
 import RotatingText from "./RotatingText"
 import InteractiveShape from "./InteractiveShape"
+import { site } from "~/data/site";
 
 export default function Hero() {
   return (
@@ -27,7 +28,7 @@ export default function Hero() {
         </h1>
         
         <p className="text-xl md:text-2xl text-gray-600 max-w-2xl mb-12">
-          VidaKai builds high-performance web applications and manages secure cloud infrastructure for ambitious brands.
+          {site.description}
         </p>
 
         <a 
