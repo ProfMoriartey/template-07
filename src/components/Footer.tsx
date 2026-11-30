@@ -6,6 +6,7 @@ import { Input } from "./ui/input";
 import { Textarea } from "./ui/textarea";
 import { Button } from "./ui/button";
 import { sendContactEmail } from "../actions/contact";
+import { site } from "~/data/site";
 
 const initialState = {
   error: "",
@@ -123,17 +124,23 @@ export default function Footer() {
       </div>
 
       <div className="mx-auto mt-24 flex max-w-7xl flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-sm text-gray-500 md:flex-row">
-        <p>© {new Date().getFullYear()} Studio. All rights reserved.</p>
+        <p>
+          © {new Date().getFullYear()} {site.name}. All rights reserved.
+        </p>
         <div className="flex gap-8">
-          <a href="#" className="transition-colors hover:text-white">
-            LinkedIn
-          </a>
-          <a href="#" className="transition-colors hover:text-white">
-            Twitter
-          </a>
-          <a href="#" className="transition-colors hover:text-white">
-            GitHub
-          </a>
+          {site.social
+            .filter((s) => s.href)
+            .map((s) => (
+              <a
+                key={s.label}
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-colors hover:text-white"
+              >
+                {s.label}
+              </a>
+            ))}
         </div>
       </div>
     </footer>

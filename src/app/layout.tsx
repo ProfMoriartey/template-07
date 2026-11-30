@@ -6,52 +6,51 @@ import { cn } from "~/lib/utils";
 import SmoothScroll from "~/components/SmoothScroll";
 import Preloader from "~/components/Preloader";
 import GlobalBackground from "../components/GlobalBackground";
+import { site } from "~/data/site";
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-mono",
 });
 
+const title = `${site.name} | ${site.tagline}`;
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://vidakai.com"), // Update with your actual domain
+  metadataBase: new URL(site.url),
   title: {
-    default: "VidaKai | Digital Craft & Web Development",
-    template: "%s | VidaKai",
+    default: title,
+    template: `%s | ${site.name}`,
   },
-  description:
-    "VidaKai builds high-performance web applications, inclusive UI/UX designs, and strategic international digital marketing campaigns.",
+  description: site.description,
   keywords: [
     "Web Development",
     "UI/UX Design",
     "Full-Stack Agency",
-    "Digital Marketing",
     "Next.js",
   ],
-  authors: [{ name: "VidaKai" }],
-  creator: "VidaKai",
+  authors: [{ name: site.name }],
+  creator: site.name,
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://vidakai.com",
-    title: "VidaKai | Digital Craft & Web Development",
-    description:
-      "High-performance web applications and strategic international marketing.",
-    siteName: "VidaKai",
+    url: "/",
+    title,
+    description: site.description,
+    siteName: site.name,
     images: [
       {
-        url: "/opengraph-image.png", // Next.js automatically looks for this file
+        url: "/opengraph-image.png", // add this file to /public (1200×630)
         width: 1200,
         height: 630,
-        alt: "VidaKai Web Development Agency",
+        alt: site.name,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "VidaKai | Digital Craft & Web Development",
-    description:
-      "High-performance web applications and strategic international marketing.",
-    images: ["/twitter-image.png"],
+    title,
+    description: site.description,
+    images: ["/opengraph-image.png"],
   },
   robots: {
     index: true,

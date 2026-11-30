@@ -7,15 +7,9 @@ import "./src/env.js";
 /** @type {import("next").NextConfig} */
 const config = {
     images: {
-        remotePatterns: [
-          {
-            protocol: 'https',
-            hostname: '0m7zywkdga.ufs.sh',
-          },{
-            protocol: 'https',
-            hostname: 'wch957nrmt.ufs.sh',
-          },         
-        ],
+        // Add the host of any remote screenshots here (e.g. your UploadThing or CDN host).
+        // Local images in /public need no entry.
+        remotePatterns: [],
       },
 };
 

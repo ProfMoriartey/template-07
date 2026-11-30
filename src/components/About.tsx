@@ -2,6 +2,7 @@
 
 import RevealText from "./RevealText";
 import MouseParallax from "./MouseParallax";
+import { site } from "~/data/site";
 
 export default function About() {
   return (
@@ -42,9 +43,8 @@ export default function About() {
         <div className="space-y-8 text-xl leading-relaxed font-light text-gray-600 md:col-span-8 md:text-2xl">
           <RevealText delay={0.2}>
             <p>
-              VidaKai is a specialized web development agency. We engineer
-              digital products and manage the underlying technical operations
-              that drive real business growth.
+              {site.name} is a specialized web development agency. (Placeholder:
+              one or two sentences on what the studio does and for whom.)
             </p>
           </RevealText>
 
