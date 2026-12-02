@@ -1,12 +1,17 @@
-"use client"
+"use client";
 
-import { ReactLenis } from "@studio-freight/react-lenis"
+import "lenis/dist/lenis.css";
+import { ReactLenis } from "lenis/react";
+import { usePrefs } from "~/lib/prefs";
 
-export default function SmoothScroll({ children }: { children: React.ReactNode }) {
+// Smooth scrolling with Lenis. Turned off (native scrolling) when animations are off.
+export default function SmoothScroll() {
+  const { reducedMotion } = usePrefs();
+  if (reducedMotion) return null;
   return (
-    <ReactLenis root options={{ lerp: 0.1, duration: 1.5, smoothWheel: true }}>
-      {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
-      {children as any}
-    </ReactLenis>
-  )
+    <ReactLenis
+      root
+      options={{ lerp: 0.1, smoothWheel: true, anchors: false }}
+    />
+  );
 }

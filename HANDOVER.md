@@ -1,75 +1,71 @@
 # Handover: Template 07 ("Engineering")
 
-This template was taken from an earlier version of a live studio website and cleaned of that studio's content. Studio details and projects are now placeholders. Work through this list before a site built from it goes live.
+Studio details, copy and projects are placeholders. Work through this list before a site built from it goes live.
 
 **Best for:** software and development studios, freelance developers, SaaS or developer-tool products, IT services, hosting and cloud companies, and engineers' portfolios. Anywhere "precise and technical" is the message.
-**Less suited to:** restaurants, clinics, shops or other businesses selling to non-technical customers. The all-monospace type and the technology marquee read cold there. Template 08 is the friendlier choice for those.
+**Less suited to:** restaurants, clinics, shops or other businesses selling to non-technical customers. The monospace type and code-style labels read cold there. Template 08 is the friendlier choice for those.
 
 ---
 
 ## 1. Must do before launch
 
 ### Identity (`src/data/site.ts`)
-- [ ] `name`: currently `"Studio Name"`. Shown in the navbar, preloader, About text, footer and page titles.
-- [ ] `url`: currently `https://example.com`. Used for canonical links and social previews.
-- [ ] `tagline`: used in the browser tab title (`Name | Tagline`).
-- [ ] `description`: shown under the hero headline and in search results.
-- [ ] `social`: LinkedIn, Twitter and GitHub entries with empty `href`, so nothing shows. Fill in the ones the client uses, delete the rest.
-- [ ] Replace `public/favicon.ico` (it's still the original studio's icon).
-- [ ] Replace `public/opengraph-image.png` (1200×630). It's a plain placeholder; this is the image shown when the link is shared.
+- [ ] `name`, `url`, `email`, `tagline`, `description`.
+- [ ] `hero`: the rotating `roles` and `roleSuffix` (`[Software Studio}`), `welcome`, the `code` line and the word it scrambles into on hover, `headline`, `intro`, `shapeHint`.
+- [ ] `loaderWords`: the two words in the preloader.
+- [ ] `footer`: headline, text, and `available` (shown as `studio.isAvailable = true;`; set it to `false` when you're booked up).
+- [ ] `social`: fill in the ones the client uses. Empty `href`s are hidden.
+- [ ] `navLinks` if the sections change.
+- [ ] Replace `public/favicon.ico` and `public/opengraph-image.png` (1200×630).
 
-### Copy (written for the original studio; rewrite all of it)
-- [ ] **Hero:** headline "Digital Craft &" in `src/components/Hero.tsx`, and the four rotating words in `src/components/RotatingText.tsx`.
-- [ ] **Technology marquee:** `src/components/Marquee.tsx` lists the original studio's stack (Next.js, Drizzle ORM, Clerk, Uploadthing and so on). Change it to the client's tools, or to clients/partners.
-- [ ] **Service cards:** three cards with titles and descriptions in `src/components/Services.tsx`.
-- [ ] **About ("Our Philosophy"):** `src/components/About.tsx`. The first paragraph is a placeholder; the second and third are still the original studio's wording.
-- [ ] **Contact section:** heading and paragraph in `src/components/Footer.tsx` ("Let's build something exceptional", "…international digital campaign").
-- [ ] **Keywords** in `src/app/layout.tsx` metadata.
+### Services (`src/data/services.ts`)
+- [ ] Rewrite every service: `number`, `label` (short, on the node), `title`, `description`, two `facts`.
+- [ ] Place the nodes with `x` and `y` (percent of the board) and connect them with `links`. The dashed rows on the board are labelled Client, Application, Data and Operations in `src/components/ServicesBoard.tsx`; change those labels if the client's services group differently. Four to eight services read best.
+- [ ] The sentence under "Services" in `ServicesBoard.tsx`.
+
+### Other copy
+- [ ] Marquee words in `src/data/stack.ts` (tools, or client and partner names).
+- [ ] "How we work" in `src/components/About.tsx`: heading, two paragraphs and the three `principles`.
 
 ### Work (`src/data/projects.ts`)
-- [ ] Replace the three **sample projects**: title, one-line description, case-study text, tags, live link.
-- [ ] `color` is a Tailwind class (e.g. `bg-blue-600`) that fills the card on hover. Pick one per project, ideally from the client's brand.
-- [ ] `display: false` hides a project from the home page grid; it still appears in `/work`.
-- [ ] Screenshots: desktop (16:10, e.g. 1600×1000) and mobile (e.g. 780×1688). Put them in `public/` and reference them as `/your-file.png`, or host them remotely and add the host to `images.remotePatterns` in `next.config.js`.
+- [ ] Replace the three sample projects. Each needs `year`, `category` (drives the archive tabs), `role`, `client`, `tools`, `team` (can be empty), `headline`, `body` paragraphs and an `accent` colour for the reading progress bar.
+- [ ] `featured: false` keeps a project out of the home page carousel; it still appears in `/work`.
+- [ ] `link: ""` shows "Link down" instead of a live-site button. `note` adds a line under the title (e.g. who owns the brand content).
+- [ ] Screenshots: desktop 16:10 (e.g. 1600×1000) and phone (e.g. 780×1688). Put them in `public/` and reference them as `/your-file.png`, or host them remotely and add the host to `images.remotePatterns` in `next.config.js`.
 - [ ] Delete `public/placeholder/` once nothing points to it.
 
 ### Contact form
-- [ ] Set `EMAIL_USER` and `EMAIL_PASS` in the hosting provider's environment variables (see `.env.example`). Use a Gmail **app password**. Enquiries are sent from and to `EMAIL_USER`. Without them the form shows "The contact form isn't set up yet".
+- [ ] Set `EMAIL_USER` and `EMAIL_PASS` in the hosting provider's environment variables (see `.env.example`). Use a Gmail **app password**. Enquiries are sent from and to `EMAIL_USER`, with the visitor as reply-to. Without them the form asks visitors to email directly.
 - [ ] Send a test enquiry after deploying.
-- [ ] The form has a **Name** field that the email doesn't include, so either add it to `src/actions/contact.ts` or remove the field.
-
-### Language switch
-- [ ] The footer's English / العربية / Русский switch **only flips the page direction** (left-to-right / right-to-left). It doesn't translate anything. Remove it, or add real translations (e.g. with `next-intl`) before launch.
 
 ---
 
 ## 2. Should do
 
-- [ ] **Colours and fonts:** black, white and greys in Tailwind classes, Geist and JetBrains Mono loaded in `src/app/layout.tsx`. Add one brand accent colour if the client has one.
-- [ ] **Accessibility pass.** This design was built before the later accessibility work on the newer template:
-  - the preloader hides the cursor
-  - the menu button has no label
-  - no animation checks the visitor's reduced-motion setting
-  - some grey text may be too light.
-  Check with Lighthouse and keyboard-only use.
-- [ ] **Performance:** the 3D hero, particles and preloader are heavy on phones. Check Lighthouse on mobile, and consider turning the 3D and particles off on small screens.
-- [ ] **SEO basics:** there's no `sitemap.ts` or `robots.ts`. Add them (template 08 has examples).
+- [ ] **Brand colour:** the accent is `--color-signal` in `src/styles/globals.css` (selected nodes, active links, hovers, the transition's leading edge). Change it to the client's colour and check it on both white and the dark services section.
+- [ ] **Fonts:** Martian Mono for headings, JetBrains Mono for labels and Geist for paragraphs, loaded in `src/app/layout.tsx`.
+- [ ] **Check accessibility** with keyboard only and with Lighthouse. Animations off and readable mode are in the tab on the right edge (in the menu on phones).
+- [ ] **Performance:** Three.js loads only after the page, and the shape stops rendering when it's off screen. Check Lighthouse on a mid-range phone anyway.
 - [ ] Run `pnpm check` and `pnpm build` before deploying.
 
 ## 3. Optional
 
-- [ ] Contact form spam protection (honeypot field and rate limiting; template 08 has both).
-- [ ] Testimonials or client logos.
+- [ ] Rate limiting on the contact form (the honeypot catches simple bots only).
+- [ ] Testimonials or client logos. The marquee can carry logos as words.
+- [ ] Translations. There is no language switch; add one with `next-intl` if the client needs it.
 - [ ] Mark this repository as a GitHub template (Settings → General → Template repository).
 
 ---
 
-## Checks done in the cleanup
+## Changes in this version
 
-- Removed the original studio's name, domain, client projects, screenshots and image host. Studio details now come from `src/data/site.ts`.
-- Removed the unused database setup (Drizzle, Postgres, `start-database.sh`). The site no longer needs `DATABASE_URL`.
-- Contact form: visitor input is now escaped in the email, and the form says so clearly when email isn't configured.
-- Moved `nodemailer` to the runtime dependencies.
-- Nav links now work from the inner pages (`/#work` instead of `#work`).
-- Replaced the broken README.
-- Not changed: layout, animations, 3D hero, styles.
+Structure and motion ideas came from a teardown of a creative developer's portfolio. None of its content, branding or colours are used.
+
+- Added a shared motion system (`src/lib/motion.ts`, `src/lib/prefs.tsx`): named eases, an animations on/off setting that follows the system setting, and readable mode.
+- Added the accessibility tab, a skip link, `main#main`, labelled sections, a proper phone menu, and a focus-trapped contact panel.
+- Rebuilt the preloader: once per visit, never with animations off, and the page is inert while it runs.
+- Added page transitions, the services board, the marquee snap, the work carousel, archive tabs and the new project page.
+- Added JSON-LD, per-project metadata, static project pages, `sitemap.ts` and `robots.ts`.
+- Contact: the Name field now reaches the email, input is validated, and there's a honeypot.
+- Removed the full-screen particle background (a WebGL canvas behind every page), the unused particle field, the mouse-parallax blobs, the fake language switch (it only flipped text direction), random tag shuffling, the desktop/mobile gallery toggle, shadcn UI pieces, and unused packages (`@studio-freight/react-lenis` replaced by `lenis`, both icon sets, `radix-ui`, `shadcn`, `class-variance-authority`, `clsx`, `tailwind-merge`, `tw-animate-css`).
+- The home page's first-load JavaScript went from 407 kB to 180 kB.

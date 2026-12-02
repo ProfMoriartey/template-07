@@ -1,35 +1,38 @@
 import "~/styles/globals.css";
 
-import { type Metadata } from "next";
-import { Geist, JetBrains_Mono } from "next/font/google";
-import { cn } from "~/lib/utils";
-import SmoothScroll from "~/components/SmoothScroll";
+import { type Metadata, type Viewport } from "next";
+import { Geist, JetBrains_Mono, Martian_Mono } from "next/font/google";
+import A11yPanel from "~/components/A11yPanel";
+import { ContactProvider } from "~/components/ContactDialog";
+import JsonLd from "~/components/JsonLd";
+import Navbar from "~/components/Navbar";
+import { TransitionProvider } from "~/components/PageTransition";
 import Preloader from "~/components/Preloader";
-import GlobalBackground from "../components/GlobalBackground";
+import SmoothScroll from "~/components/SmoothScroll";
+import { services } from "~/data/services";
 import { site } from "~/data/site";
+import { PrefsProvider, prefsBootScript } from "~/lib/prefs";
 
-const jetbrainsMono = JetBrains_Mono({
+const jetbrains = JetBrains_Mono({
   subsets: ["latin"],
-  variable: "--font-mono",
+  variable: "--font-jetbrains",
 });
+const martian = Martian_Mono({
+  subsets: ["latin"],
+  variable: "--font-martian",
+  weight: ["400", "500"],
+});
+const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
 
 const title = `${site.name} | ${site.tagline}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: {
-    default: title,
-    template: `%s | ${site.name}`,
-  },
+  title: { default: title, template: `%s | ${site.name}` },
   description: site.description,
-  keywords: [
-    "Web Development",
-    "UI/UX Design",
-    "Full-Stack Agency",
-    "Next.js",
-  ],
   authors: [{ name: site.name }],
   creator: site.name,
+  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -38,12 +41,7 @@ export const metadata: Metadata = {
     description: site.description,
     siteName: site.name,
     images: [
-      {
-        url: "/opengraph-image.png", // add this file to /public (1200×630)
-        width: 1200,
-        height: 630,
-        alt: site.name,
-      },
+      { url: "/opengraph-image.png", width: 1200, height: 630, alt: site.name },
     ],
   },
   twitter: {
@@ -55,20 +53,36 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
+    googleBot: { index: true, follow: true, "max-image-preview": "large" },
   },
 };
 
-const geist = Geist({
-  subsets: ["latin"],
-  variable: "--font-geist-sans",
-});
+export const viewport: Viewport = { themeColor: "#fafafa" };
+
+// Organisation and website description for search engines
+const organization = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${site.url}/#website`,
+      name: site.name,
+      url: site.url,
+      inLanguage: "en",
+      publisher: { "@id": `${site.url}/#organization` },
+    },
+    {
+      "@type": "Organization",
+      "@id": `${site.url}/#organization`,
+      name: site.name,
+      url: site.url,
+      email: site.email,
+      description: site.description,
+      knowsAbout: services.map((s) => s.title),
+      sameAs: site.social.filter((s) => s.href).map((s) => s.href),
+    },
+  ],
+};
 
 export default function RootLayout({
   children,
@@ -76,14 +90,32 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={cn(geist.variable, "font-mono", jetbrainsMono.variable)}
+      className={`${jetbrains.variable} ${martian.variable} ${geist.variable}`}
+      suppressHydrationWarning
     >
+      <head>
+        {/* Sets the animation and readable-mode classes before the first paint */}
+        <script dangerouslySetInnerHTML={{ __html: prefsBootScript }} />
+        <JsonLd data={organization} />
+      </head>
       <body>
-        <SmoothScroll>
+        <PrefsProvider>
+          <SmoothScroll />
+          <TransitionProvider>
+            <ContactProvider>
+              <a
+                href="#main"
+                className="meta bg-ink text-paper fixed top-2 left-2 z-[1000] -translate-y-[200%] px-4 py-3 focus:translate-y-0"
+              >
+                Skip to content
+              </a>
+              <Navbar />
+              {children}
+              <A11yPanel />
+            </ContactProvider>
+          </TransitionProvider>
           <Preloader />
-          <GlobalBackground />
-          {children}
-        </SmoothScroll>
+        </PrefsProvider>
       </body>
     </html>
   );
